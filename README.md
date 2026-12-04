@@ -57,7 +57,11 @@ Threshold model (V_voice − V_noise re Vref; comparator out low / out high):
 | 499k/330k/330k @ 4.8–4.85 V | −36.9 / −42.2 mV |
 
 Recommendation for measured rail 4.75–4.9 V: R89 = 499k, R105 = 324k (or 330k),
-R16 = 324k (or 330k). Optionally C15 0.1 µF → 0.068 µF to keep R16·C15 ≈ 22 ms.
+R16 = 324k (or 330k). C15 note: C15 ‖ R16 ‖ D5 sit across U5B (− input to output). Main filter
+corner is set by C15 against R19‖R16‖R89 ≈ 7.3k → ~0.73 ms, unchanged by R16.
+D5 gives fast gate-ON; gate-OFF (release) is R16·C15: 221k·0.1µ = 22 ms (rev B)
+→ 324k·0.1µ = 32 ms. Optional C15 → 0.068 µF restores 22 ms. Detector
+attack/release remains the 22 µF CT caps (~76 ms) in both revs.
 
 Not recommended / not needed: C21/C23 (decoupling only), C14/C31 (21.1 µF
 exact match, inside tolerance), R13/R87 (4.75k would restore 0 dB level match,
